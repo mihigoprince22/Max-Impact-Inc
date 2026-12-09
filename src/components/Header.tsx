@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ChevronDown,
   Heart,
   MapPin,
   Menu,
@@ -183,15 +182,16 @@ export function Header() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 setBrandStoryOpen(!isBrandStoryOpen);
               }}
+              aria-label="Max Impact Inc — Home and Kigali Flagship Details"
               aria-expanded={isBrandStoryOpen}
               aria-haspopup="dialog"
-              className="group flex min-w-0 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-3"
+              className="group flex shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <span
                 className={`relative flex shrink-0 items-center justify-center overflow-hidden transition-all duration-300 ${
                   isScrolled
-                    ? "h-[30px] w-[30px] sm:h-[34px] sm:w-[34px]"
-                    : "h-[34px] w-[34px] sm:h-[42px] sm:w-[42px]"
+                    ? "h-[32px] w-[32px] sm:h-[36px] sm:w-[36px]"
+                    : "h-[36px] w-[36px] sm:h-[44px] sm:w-[44px]"
                 }`}
               >
                 {/* Exact Official Icon Mark (01 Daylight / 02 Nighttime) */}
@@ -202,8 +202,8 @@ export function Header() {
                       : "/brand/01-official-icon-black-on-white.jpg"
                   }
                   alt="Max Impact Inc Official Geometric Emblem"
-                  width={84}
-                  height={84}
+                  width={88}
+                  height={88}
                   fetchPriority="high"
                   className={`h-full w-full object-contain ${
                     isDark
@@ -211,25 +211,6 @@ export function Header() {
                       : "brightness-105 contrast-125 mix-blend-multiply"
                   }`}
                 />
-              </span>
-
-              <span className="flex min-w-0 flex-col">
-                <span className="relative inline-block whitespace-nowrap font-serif text-[13px] font-semibold tracking-[0.14em] uppercase sm:text-base sm:tracking-[0.2em]">
-                  MAX IMPACT INC
-                  <span className="block h-[1.5px] w-full origin-left scale-x-0 bg-[var(--text-primary)] transition-transform duration-300 ease-out group-hover:scale-x-100" />
-                </span>
-                <span
-                  className={`flex items-center gap-1 whitespace-nowrap font-sans text-[8px] font-medium tracking-[0.22em] text-[var(--text-muted)] uppercase transition-all duration-300 sm:text-[9px] sm:tracking-[0.28em] ${
-                    isScrolled ? "opacity-80" : "opacity-100"
-                  }`}
-                >
-                  SINCE 2025 <span className="hidden sm:inline">• KIGALI</span>
-                  <ChevronDown
-                    className={`h-2.5 w-2.5 shrink-0 transition-transform duration-200 ${
-                      isBrandStoryOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </span>
               </span>
             </motion.button>
 
@@ -386,7 +367,7 @@ export function Header() {
           {/* Center: Desktop Mega-Navigation Links */}
           <nav
             aria-label="Primary categories"
-            className="hidden items-center gap-4 lg:flex xl:gap-7"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
           >
             {MEGA_NAV_COLLECTIONS.map((col) => {
               const isActive = activeCollection === col.slug;
@@ -656,28 +637,22 @@ export function Header() {
         side="left"
       >
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center">
             <img
               src={
                 isDark
                   ? "/brand/02-official-icon-white-on-black.jpg"
                   : "/brand/01-official-icon-black-on-white.jpg"
               }
-              alt="Max Impact Inc"
-              width={36}
-              height={36}
-              className={`h-8 w-8 object-contain ${
-                isDark ? "mix-blend-screen" : "mix-blend-multiply"
+              alt="Max Impact Inc Official Geometric Emblem"
+              width={40}
+              height={40}
+              className={`h-9 w-9 object-contain ${
+                isDark
+                  ? "brightness-90 contrast-125 mix-blend-screen"
+                  : "brightness-105 contrast-125 mix-blend-multiply"
               }`}
             />
-            <div>
-              <p className="font-serif text-base font-semibold tracking-[0.18em] uppercase">
-                MAX IMPACT INC
-              </p>
-              <p className="text-[9px] tracking-[0.26em] text-[var(--text-muted)] uppercase">
-                SINCE 2025 • KIGALI
-              </p>
-            </div>
           </div>
           <button
             type="button"
