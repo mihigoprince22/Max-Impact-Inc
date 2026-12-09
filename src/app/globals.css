@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+:root {
+  /* Raw Daylight & Nighttime Architectural Tokens */
+  --bg-canvas-light: #FFFFFF;
+  --bg-canvas-dark: #0D0D0D;
+  --bg-surface-light: #F5F2EB;
+  --bg-surface-dark: #161616;
+  --text-primary-light: #0D0D0D;
+  --text-primary-dark: #FFFFFF;
+  --text-muted-light: #4A4D52;
+  --text-muted-dark: #A8A6A1;
+  --border-hairline-light: #E5E2DC;
+  --border-hairline-dark: #2A2A2A;
+  --cta-bg-light: #0D0D0D;
+  --cta-bg-dark: #FFFFFF;
+  --cta-text-light: #FFFFFF;
+  --cta-text-dark: #0D0D0D;
+
+  /* Signature Brand Accents */
+  --swatch-remera-sage: #8EA38E;
+  --swatch-deep-emerald: #1E4D3B;
+  --swatch-charcoal-slate: #4A4D52;
+  --swatch-obsidian-black: #0D0D0D;
+  --swatch-burgundy-maroon: #6B242B;
+  --swatch-warm-espresso: #4E3B31;
+  --swatch-vibrant-magenta: #E0218A;
+  --swatch-soft-pastel-pink: #F4C2C2;
+  --swatch-butter-yellow: #F5E6A3;
+  --swatch-kisimenti-sky-blue: #87CEEB;
+
+  /* Default Daylight Fallbacks */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --border-hairline: var(--border-hairline-light);
+  --cta-bg: var(--cta-bg-light);
+  --cta-text: var(--cta-text-light);
+  --scrollbar-track: #F5F2EB;
+  --scrollbar-thumb: #6E7175;
+
+  /* MANDATORY: Base color-scheme stays light dark; adapts native UI */
+  color-scheme: light dark;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --cta-bg: var(--cta-bg-dark);
+    --cta-text: var(--cta-text-dark);
+    --scrollbar-track: #161616;
+    --scrollbar-thumb: #8A8884;
+  }
+
+  /* Map <meta name="color-scheme"> and [data-theme] back to :root color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]),
+  &[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --cta-bg: var(--cta-bg-dark);
+    --cta-text: var(--cta-text-dark);
+    --scrollbar-track: #161616;
+    --scrollbar-thumb: #8A8884;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]),
+  &[data-theme="light"] {
+    color-scheme: light;
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --text-primary: var(--text-primary-light);
+    --text-muted: var(--text-muted-light);
+    --border-hairline: var(--border-hairline-light);
+    --cta-bg: var(--cta-bg-light);
+    --cta-text: var(--cta-text-light);
+    --scrollbar-track: #F5F2EB;
+    --scrollbar-thumb: #6E7175;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --cta-bg: light-dark(var(--cta-bg-light), var(--cta-bg-dark));
+    --cta-text: light-dark(var(--cta-text-light), var(--cta-text-dark));
+    --scrollbar-track: light-dark(#F5F2EB, #161616);
+    --scrollbar-thumb: light-dark(#6E7175, #8A8884);
+  }
+
+  /* Do NOT transition scrollbar-color (prevents WebKit scrollbar flicker) */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--cta-bg);
+}
+
+/* Legacy fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-cta: var(--cta-bg);
+  --color-cta-ink: var(--cta-text);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+}
+
+/* MANDATORY: Prevent underlying page scroll under modal dialogs without mutating root overflow */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native Top-Layer Scroll-Snap Slide-Over Drawer System */
+.mi-drawer {
+  --drawer-width: min(30rem, 90dvw, 100dvw - 16px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.mi-drawer--wide {
+  --drawer-width: min(34rem, 92dvw, 100dvw - 16px);
+}
+
+.mi-drawer::backdrop {
+  background: #000000;
+  opacity: calc(var(--drawer-backdrop) * 0.62);
+}
+
+.mi-drawer-scroller {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100svh;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.mi-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mi-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Left-anchored drawer: [Sheet | 100% Spacer] */
+.mi-drawer--left .mi-drawer-scroller {
+  grid-template-columns: var(--drawer-width) 100%;
+}
+
+.mi-drawer--left .mi-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.mi-drawer--left .mi-drawer-sheet {
+  scroll-snap-align: start;
+}
+
+/* Right-anchored drawer: [100% Spacer | Sheet] */
+.mi-drawer--right .mi-drawer-scroller {
+  grid-template-columns: 100% var(--drawer-width);
+}
+
+.mi-drawer--right .mi-drawer-scroller::before {
+  content: "";
+  scroll-snap-align: start;
+  scroll-initial-target: nearest;
+}
+
+.mi-drawer--right .mi-drawer-sheet {
+  scroll-snap-align: end;
+}
+
+.mi-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .mi-drawer {
+    timeline-scope: --drawer-fade;
+    animation-timeline: --drawer-fade;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  .mi-drawer--left {
+    animation-name: fade-drawer-left;
+  }
+
+  .mi-drawer--right {
+    animation-name: fade-drawer-right;
+  }
+
+  .mi-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @keyframes fade-drawer-left {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+
+  @keyframes fade-drawer-right {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
